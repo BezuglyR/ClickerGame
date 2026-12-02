@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slime Dungeon Clicker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game" class="level1">
+
+    <div class="top-bar">
+      <div class="hp-box">
+        <span>HP</span>
+        <div class="hp-bar">
+          <div id="hp-fill" class="hp-fill"></div>
+        </div>
+        <span id="hp-text" class="bold">100 / 100</span>
+      </div>
+      <div id="location" class="location">Болото</div>
+      <div class="coins-box">
+        <span class="coin-icon"></span>
+        <span id="coins" class="bold">0</span>
+      </div>
+    </div>
+
+    <div id="items"></div>
+
+    <div id="bonus" class="bonus hidden">x2 урон</div>
+
+    <div class="shop">
+      <button class="shop-item" type="button">
+        <span class="key-badge">1</span>
+        <span>Урон</span>
+        <span id="price-damage" class="price">10</span>
+      </button>
+      <button class="shop-item" type="button">
+        <span class="key-badge">2</span>
+        <span>Макс. HP</span>
+        <span id="price-hp" class="price">15</span>
+      </button>
+      <button class="shop-item" type="button">
+        <span class="key-badge">3</span>
+        <span>Автоклік</span>
+        <span id="price-auto" class="price">25</span>
+      </button>
+    </div>
+
+    <div id="hand" class="hand">
+      <div class="sword">
+        <div class="blade"></div>
+        <div class="guard"></div>
+        <div class="handle"></div>
+      </div>
+      <div class="fist"></div>
+      <div class="arm"></div>
+    </div>
+
+    <div id="damage-flash" class="damage-flash"></div>
+
+    <div class="hint">ЛКМ — удар і підбір · 1–3 — покращення · P — пауза</div>
+
+    <div id="pause-modal" class="modal hidden">
+      <h2>Пауза</h2>
+      <p>Натисни P, щоб продовжити</p>
+    </div>
+
+    <div id="level-modal" class="modal hidden">
+      <h2 id="next-level-name">Крипта</h2>
+      <p>Рівень пройдено!</p>
+    </div>
+
+    <div id="gameover-modal" class="modal hidden">
+      <h2>Гру закінчено</h2>
+      <p id="best-score">Рекорд: 0</p>
+      <button id="restart-btn" class="restart-btn" type="button">Грати знову</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

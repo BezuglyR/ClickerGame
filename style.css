@@ -1,0 +1,315 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  user-select: none;
+}
+
+#game {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  cursor: crosshair;
+}
+
+#game.level1 {
+  background-image: url('img/bg_1_swamp.svg');
+}
+
+#game.level2 {
+  background-image: url('img/bg_2_crypt.svg');
+}
+
+#game.level3 {
+  background-image: url('img/bg_3_volcano.svg');
+}
+
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hp-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 35%;
+}
+
+.location {
+  font-size: 32px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.coins-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coin-icon, .item-coin {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: gold;
+}
+
+.hp-bar {
+  flex: 1;
+  height: 18px;
+  background: #400;
+  border: 1px solid black;
+}
+
+.hp-fill {
+  width: 100%;
+  height: 100%;
+  background: red;
+}
+
+#items {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.item {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.item-coin {
+  width: 40px;
+  height: 40px;
+}
+
+.item-heart {
+  background: crimson;
+}
+
+.item-bonus {
+  background: dodgerblue;
+}
+
+.bonus {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 15px;
+  background: dodgerblue;
+}
+
+.shop {
+  position: absolute;
+  left: 20px;
+  bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shop-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  width: 260px;
+  padding: 8px 12px;
+  background: #222;
+  color: white;
+  border: 1px solid #888;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.shop-item:hover {
+  background: #444;
+}
+
+.shop-item.locked, .shop-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.key-badge {
+  background: white;
+  color: black;
+  padding: 0 6px;
+}
+
+.price {
+  color: gold;
+}
+
+.hand {
+  position: absolute;
+  right: 60px;
+  bottom: -45px;
+  width: 180px;
+  height: 360px;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transform: rotate(14deg);
+}
+
+.arm {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 90px;
+  height: 150px;
+  margin-left: -45px;
+  background: #7a5238;
+}
+
+.fist {
+  position: absolute;
+  bottom: 135px;
+  left: 50%;
+  width: 100px;
+  height: 75px;
+  margin-left: -50px;
+  background: #e0ad82;
+}
+
+.sword {
+  position: absolute;
+  bottom: 170px;
+  left: 50%;
+  width: 50px;
+  height: 260px;
+  margin-left: -25px;
+}
+
+.blade {
+  position: absolute;
+  top: 0;
+  left: 25%;
+  width: 50%;
+  height: 76%;
+  background: silver;
+}
+
+.guard {
+  position: absolute;
+  top: 74%;
+  left: -25%;
+  width: 150%;
+  height: 7%;
+  background: gold;
+}
+
+.handle {
+  position: absolute;
+  top: 80%;
+  left: 35%;
+  width: 30%;
+  height: 20%;
+  background: #4a2a1a;
+}
+
+.hand.swing {
+  animation: swing 0.3s;
+}
+
+.damage-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(255, 0, 0, 0.35);
+}
+
+.damage-flash.active {
+  animation: flash 0.3s;
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+
+.modal h2 {
+  margin: 0;
+  font-size: 60px;
+}
+
+.modal p {
+  margin: 0;
+  font-size: 24px;
+}
+
+.restart-btn {
+  padding: 12px 30px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes swing {
+  40% {
+    transform: rotate(-38deg);
+  }
+}
+
+@keyframes flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

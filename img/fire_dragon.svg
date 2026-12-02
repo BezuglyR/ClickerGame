@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="dragonScale" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4723"/>
+      <stop offset="55%" stop-color="#b81d13"/>
+      <stop offset="100%" stop-color="#610c08"/>
+    </linearGradient>
+    <linearGradient id="dragonBelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd25a"/>
+      <stop offset="100%" stop-color="#d96b16"/>
+    </linearGradient>
+    <linearGradient id="wingMembrane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6a1a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#8c1108" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff4800"/>
+      <stop offset="50%" stop-color="#ffaa00"/>
+      <stop offset="100%" stop-color="#fff699"/>
+    </linearGradient>
+    <linearGradient id="hornGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#453632"/>
+      <stop offset="100%" stop-color="#1a1210"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="368" rx="130" ry="18" fill="#000000" opacity="0.4"/>
+
+  <g stroke="#290704" stroke-width="4" stroke-linejoin="round">
+    <path d="M 155 190 L 38 76 Q 48 148 26 196 Q 68 186 92 224 Q 116 196 146 218 Z"
+          fill="url(#wingMembrane)"/>
+    <path d="M 155 190 L 38 76 M 130 175 L 48 146 M 138 190 L 82 204"
+          fill="none" stroke="#5c0d07" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 38 76 L 28 60 L 46 68 Z" fill="url(#hornGrad)"/>
+
+    <path d="M 245 190 L 362 76 Q 352 148 374 196 Q 332 186 308 224 Q 284 196 254 218 Z"
+          fill="url(#wingMembrane)"/>
+    <path d="M 245 190 L 362 76 M 270 175 L 352 146 M 262 190 L 318 204"
+          fill="none" stroke="#5c0d07" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 362 76 L 372 60 L 354 68 Z" fill="url(#hornGrad)"/>
+
+    <path d="M 232 288 C 296 310, 344 294, 368 238 C 350 268, 300 282, 240 264 Z"
+          fill="url(#dragonScale)"/>
+    <polygon points="368,238 386,220 374,254 358,246" fill="#ff9e1b"/>
+
+    <path d="M 164 186 C 148 210, 144 268, 162 308 L 238 308 C 256 268, 252 210, 236 186 Z"
+          fill="url(#dragonScale)"/>
+    <path d="M 178 190 C 170 225, 172 270, 180 306 L 220 306 C 228 270, 230 225, 222 190 Z"
+          fill="url(#dragonBelly)"/>
+    <line x1="176" y1="220" x2="224" y2="220" stroke="#9e470c" stroke-width="3"/>
+    <line x1="174" y1="246" x2="226" y2="246" stroke="#9e470c" stroke-width="3"/>
+    <line x1="176" y1="272" x2="224" y2="272" stroke="#9e470c" stroke-width="3"/>
+
+    <path d="M 158 286 L 138 344 L 172 346 L 184 300 Z" fill="url(#dragonScale)"/>
+    <path d="M 134 344 L 122 358 L 140 354 L 144 360 L 154 352 L 166 360 L 172 344 Z" fill="url(#hornGrad)"/>
+
+    <path d="M 242 286 L 262 344 L 228 346 L 216 300 Z" fill="url(#dragonScale)"/>
+    <path d="M 266 344 L 278 358 L 260 354 L 256 360 L 246 352 L 234 360 L 228 344 Z" fill="url(#hornGrad)"/>
+
+    <path d="M 158 200 L 120 236 L 134 252 L 166 220 Z" fill="url(#dragonScale)"/>
+    <path d="M 120 236 L 106 254 L 122 248 L 124 260 L 134 248 Z" fill="url(#hornGrad)"/>
+
+    <path d="M 242 200 L 280 236 L 266 252 L 234 220 Z" fill="url(#dragonScale)"/>
+    <path d="M 280 236 L 294 254 L 278 248 L 276 260 L 266 248 Z" fill="url(#hornGrad)"/>
+
+    <path d="M 178 190 C 174 150, 178 122, 184 102 L 222 106 C 228 134, 226 164, 222 190 Z"
+          fill="url(#dragonScale)"/>
+    <polygon points="178,128 164,122 177,140" fill="#ff9e1b"/>
+    <polygon points="175,152 160,148 175,164" fill="#ff9e1b"/>
+
+    <path d="M 192 80 Q 178 40 150 28 Q 170 52 178 86 Z" fill="url(#hornGrad)"/>
+    <path d="M 218 80 Q 246 42 268 32 Q 244 58 230 88 Z" fill="url(#hornGrad)"/>
+
+    <path d="M 164 96 C 166 72, 206 64, 232 78 L 274 92 L 270 112 L 226 112 L 210 124 L 166 116 Z"
+          fill="url(#dragonScale)"/>
+    <path d="M 214 114 L 266 122 L 258 136 L 204 128 Z" fill="#9c140c"/>
+
+    <polygon points="236,112 242,122 248,112" fill="#fff6d6" stroke-width="2"/>
+    <polygon points="256,112 262,122 268,112" fill="#fff6d6" stroke-width="2"/>
+    <polygon points="246,126 251,118 256,126" fill="#fff6d6" stroke-width="2"/>
+
+    <polygon points="204,88 226,92 220,104 202,100" fill="#fff04d" stroke="#290704" stroke-width="2.5"/>
+    <ellipse cx="215" cy="96" rx="2.5" ry="5" fill="#290704" stroke="none"/>
+  </g>
+
+  <path d="M 262 114 C 294 102, 326 88, 356 64 C 344 92, 326 106, 368 104 C 336 124, 304 126, 266 122 Z"
+        fill="url(#flameGrad)"/>
+  <circle cx="338" cy="54" r="5" fill="#ffcf33"/>
+  <circle cx="372" cy="82" r="4" fill="#ff7300"/>
+  <circle cx="352" cy="128" r="3.5" fill="#ffcf33"/>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="boneGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4eb"/>
+      <stop offset="65%" stop-color="#d8d1be"/>
+      <stop offset="100%" stop-color="#a89e88"/>
+    </linearGradient>
+    <linearGradient id="cloakGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c324a"/>
+      <stop offset="100%" stop-color="#1b1624"/>
+    </linearGradient>
+    <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b8c4cc"/>
+      <stop offset="50%" stop-color="#eef4f8"/>
+      <stop offset="100%" stop-color="#6c7882"/>
+    </linearGradient>
+    <radialGradient id="skullGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4d2e"/>
+      <stop offset="100%" stop-color="#990000"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="200" cy="372" rx="95" ry="16" fill="#000000" opacity="0.4"/>
+
+  <path d="M 140 148 L 96 310 L 136 298 L 160 320 L 200 302 L 240 320 L 266 298 L 304 310 L 260 148 Z"
+        fill="url(#cloakGrad)" stroke="#120e18" stroke-width="4" stroke-linejoin="round"/>
+
+  <g stroke="#26211c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="193" y="138" width="14" height="106" rx="4" fill="url(#boneGrad)"/>
+
+    <path d="M 150 156 Q 200 142 250 156 L 244 168 Q 200 156 156 168 Z" fill="url(#boneGrad)"/>
+    <path d="M 154 176 Q 200 166 246 176 L 240 186 Q 200 178 160 186 Z" fill="url(#boneGrad)"/>
+    <path d="M 160 194 Q 200 186 240 194 L 235 204 Q 200 198 165 204 Z" fill="url(#boneGrad)"/>
+    <path d="M 168 212 Q 200 206 232 212 L 228 221 Q 200 216 172 221 Z" fill="url(#boneGrad)"/>
+
+    <path d="M 162 242 C 154 242, 152 266, 166 272 L 190 272 L 200 262 L 210 272 L 234 272 C 248 266, 246 242, 238 242 Z"
+          fill="url(#boneGrad)"/>
+
+    <rect x="166" y="272" width="14" height="44" rx="5" fill="url(#boneGrad)"/>
+    <circle cx="173" cy="318" r="8" fill="url(#boneGrad)"/>
+    <rect x="167" y="324" width="13" height="38" rx="5" fill="url(#boneGrad)"/>
+    <path d="M 156 364 L 184 364 L 182 374 L 154 374 Z" fill="url(#boneGrad)"/>
+
+    <rect x="220" y="272" width="14" height="44" rx="5" fill="url(#boneGrad)"/>
+    <circle cx="227" cy="318" r="8" fill="url(#boneGrad)"/>
+    <rect x="220" y="324" width="13" height="38" rx="5" fill="url(#boneGrad)"/>
+    <path d="M 216 364 L 244 364 L 246 374 L 218 374 Z" fill="url(#boneGrad)"/>
+
+    <path d="M 150 158 L 114 202 L 126 212 L 158 172 Z" fill="url(#boneGrad)"/>
+    <circle cx="117" cy="208" r="8" fill="url(#boneGrad)"/>
+    <path d="M 114 214 L 96 254 L 108 260 L 124 220 Z" fill="url(#boneGrad)"/>
+    <circle cx="98" cy="260" r="9" fill="url(#boneGrad)"/>
+    <path d="M 92 268 L 84 282 M 99 270 L 96 286 M 106 268 L 108 282" stroke="#d8d1be" stroke-width="5"/>
+
+    <path d="M 250 158 L 288 198 L 276 208 L 242 172 Z" fill="url(#boneGrad)"/>
+    <circle cx="285" cy="204" r="8" fill="url(#boneGrad)"/>
+    <path d="M 288 210 L 314 188 L 324 198 L 294 220 Z" fill="url(#boneGrad)"/>
+  </g>
+
+  <g transform="translate(318, 192) rotate(18)">
+    <path d="M -8 -120 L 0 -142 L 8 -120 L 9 -32 L 5 -26 L 9 -18 L 8 0 L -8 0 L -9 -56 L -4 -64 L -9 -72 Z"
+          fill="url(#bladeGrad)" stroke="#23282e" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="-20" y="-2" width="40" height="9" rx="3" fill="#6b563a" stroke="#23282e" stroke-width="3"/>
+    <rect x="-5" y="7" width="10" height="24" rx="2" fill="#4a2e1b" stroke="#23282e" stroke-width="3"/>
+    <circle cx="0" cy="34" r="7" fill="#7e8891" stroke="#23282e" stroke-width="3"/>
+  </g>
+
+  <circle cx="320" cy="192" r="10" fill="url(#boneGrad)" stroke="#26211c" stroke-width="4"/>
+
+  <g stroke="#26211c" stroke-width="4" stroke-linejoin="round">
+    <path d="M 142 94 C 142 46, 258 46, 258 94 C 258 118, 246 130, 234 134 L 232 152 C 218 160, 182 160, 168 152 L 166 134 C 154 130, 142 118, 142 94 Z"
+          fill="url(#boneGrad)"/>
+    <path d="M 224 58 L 214 76 L 222 82" fill="none" stroke="#665d4f" stroke-width="2.5" stroke-linecap="round"/>
+
+    <ellipse cx="176" cy="102" rx="16" ry="15" fill="#17131a"/>
+    <ellipse cx="224" cy="102" rx="16" ry="15" fill="#17131a"/>
+    <circle cx="176" cy="103" r="6" fill="url(#skullGlow)" stroke="none"/>
+    <circle cx="224" cy="103" r="6" fill="url(#skullGlow)" stroke="none"/>
+    <circle cx="174" cy="101" r="2" fill="#ffd9a8" stroke="none"/>
+    <circle cx="222" cy="101" r="2" fill="#ffd9a8" stroke="none"/>
+
+    <path d="M 200 112 L 192 126 L 208 126 Z" fill="#17131a"/>
+
+    <path d="M 176 140 L 224 140" stroke="#26211c" stroke-width="3"/>
+    <line x1="184" y1="134" x2="184" y2="152" stroke="#26211c" stroke-width="3"/>
+    <line x1="195" y1="134" x2="195" y2="154" stroke="#26211c" stroke-width="3"/>
+    <line x1="205" y1="134" x2="205" y2="154" stroke="#26211c" stroke-width="3"/>
+    <line x1="216" y1="134" x2="216" y2="152" stroke="#26211c" stroke-width="3"/>
+  </g>
+</svg>
