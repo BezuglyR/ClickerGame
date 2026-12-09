@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Slime Dungeon Clicker</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div id="game" class="level1">
 
@@ -30,21 +32,16 @@
 
     <div class="shop">
       <button class="shop-item" type="button">
-        <span class="key-badge">1</span>
         <span>Урон</span>
         <span id="price-damage" class="price">10</span>
       </button>
       <button class="shop-item" type="button">
-        <span class="key-badge">2</span>
         <span>Макс. HP</span>
         <span id="price-hp" class="price">15</span>
       </button>
-      <button class="shop-item" type="button">
-        <span class="key-badge">3</span>
-        <span>Автоклік</span>
-        <span id="price-auto" class="price">25</span>
-      </button>
     </div>
+
+    <!-- hand -->
 
     <div id="hand" class="hand">
       <div class="sword">
@@ -62,7 +59,20 @@
 
     <div id="pause-modal" class="modal hidden">
       <h2>Пауза</h2>
-      <p>Натисни P, щоб продовжити</p>
+      <p>Натисни, щоб продовжити</p>
+    </div>
+
+    <div class="wrapper1">
+      <div class="hp-mob"><div class="hp-fill1"></div></div>
+      <img id="slime1" src="img/slime.svg" alt="slime">
+    </div>
+    <div class="wrapper2">
+      <div class="hp-mob"><div class="hp-fill2"></div></div>
+      <img id="slime2" src="img/slime.svg" alt="slime">
+    </div>
+    <div class="wrapper3">
+      <div class="hp-mob"><div class="hp-fill3"></div></div>
+      <img id="slime3" src="img/slime.svg" alt="slime">
     </div>
 
     <div id="level-modal" class="modal hidden">
@@ -80,4 +90,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
