@@ -274,11 +274,10 @@ html, body {
   animation: flash 0.3s;
 }
 
-/* mobs */
-
 .wrapper1,
 .wrapper2,
-.wrapper3 {
+.wrapper3,
+.wrapper-boss {
   position: absolute;
   display: flex;
   flex-direction: column;
@@ -306,12 +305,70 @@ html, body {
   width: 280px;
 }
 
+.wrapper-boss {
+  left: 50%;
+  top: 52%;
+  width: 560px;
+  z-index: 2;
+}
+
+.wrapper1.skeleton,
+.wrapper1.golem {
+  width: 310px;
+}
+
+.wrapper2.skeleton,
+.wrapper2.golem {
+  width: 440px;
+}
+
+.wrapper3.skeleton,
+.wrapper3.golem {
+  width: 260px;
+}
+
+.wrapper1.dragon,
+.wrapper2.dragon,
+.wrapper3.dragon {
+  left: 50%;
+  top: 52%;
+  width: 560px;
+  z-index: 2;
+}
+
+.wrapper1 img,
+.wrapper2 img,
+.wrapper3 img,
+.wrapper-boss img,
 #slime1,
 #slime2,
-#slime3 {
+#slime3,
+#skeleton1,
+#skeleton2,
+#skeleton3,
+#golem1,
+#golem2,
+#golem3,
+#dragon,
+#fire-dragon {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.dead {
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dead .hp-mob {
+  opacity: 0;
+}
+
+.dead img,
+img[src$="_dead.svg"] {
+  opacity: 0.9;
+  pointer-events: none;
 }
 
 .hint {
@@ -403,6 +460,28 @@ html, body {
     width: 200px;
   }
 
+  .wrapper1.skeleton,
+  .wrapper1.golem {
+    width: 220px;
+  }
+
+  .wrapper2.skeleton,
+  .wrapper2.golem {
+    width: 320px;
+  }
+
+  .wrapper3.skeleton,
+  .wrapper3.golem {
+    width: 185px;
+  }
+
+  .wrapper-boss,
+  .wrapper1.dragon,
+  .wrapper2.dragon,
+  .wrapper3.dragon {
+    width: 400px;
+  }
+
   .hand {
     right: 30px;
     scale: 0.8;
@@ -454,6 +533,29 @@ html, body {
   .wrapper3 {
     top: 55%;
     width: 175px;
+  }
+
+  .wrapper1.skeleton,
+  .wrapper1.golem {
+    width: 190px;
+  }
+
+  .wrapper2.skeleton,
+  .wrapper2.golem {
+    width: 275px;
+  }
+
+  .wrapper3.skeleton,
+  .wrapper3.golem {
+    width: 165px;
+  }
+
+  .wrapper-boss,
+  .wrapper1.dragon,
+  .wrapper2.dragon,
+  .wrapper3.dragon {
+    top: 50%;
+    width: 340px;
   }
 
   .hand {
@@ -508,6 +610,28 @@ html, body {
   .wrapper3 {
     left: 81%;
     width: 150px;
+  }
+
+  .wrapper1.skeleton,
+  .wrapper1.golem {
+    width: 165px;
+  }
+
+  .wrapper2.skeleton,
+  .wrapper2.golem {
+    width: 225px;
+  }
+
+  .wrapper3.skeleton,
+  .wrapper3.golem {
+    width: 145px;
+  }
+
+  .wrapper-boss,
+  .wrapper1.dragon,
+  .wrapper2.dragon,
+  .wrapper3.dragon {
+    width: 310px;
   }
 
   .hp-mob {
