@@ -15,7 +15,7 @@ html, body {
 
 #game {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   overflow: hidden;
   background-size: cover;
@@ -40,9 +40,11 @@ html, body {
   top: 0;
   left: 0;
   width: 100%;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   padding: 15px 25px;
   background: rgba(0, 0, 0, 0.5);
 }
@@ -51,11 +53,15 @@ html, body {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 35%;
+  width: 32%;
+  min-width: 220px;
+  max-width: 450px;
+  white-space: nowrap;
 }
 
 .location {
   font-size: 32px;
+  white-space: nowrap;
 }
 
 .bold {
@@ -66,6 +72,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
 }
 
 .coin-icon, .item-coin {
@@ -83,12 +90,8 @@ html, body {
 }
 
 .hp-mob {
-  position: absolute;
-  transform: translateX(17%);
-  top: 0;
-  left: 0;
-  width: 300px;
-  height: 15px;
+  width: 75%;
+  height: 14px;
   background: #400;
   border: 1px solid black;
 }
@@ -98,7 +101,6 @@ html, body {
   height: 100%;
   background: rgb(0, 255, 55);
 }
-
 
 .hp-fill {
   width: 100%;
@@ -112,6 +114,7 @@ html, body {
   left: 0;
   width: 100%;
   height: 100%;
+  z-index: 5;
   pointer-events: none;
 }
 
@@ -141,14 +144,17 @@ html, body {
   top: 80px;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 20;
   padding: 5px 15px;
   background: dodgerblue;
+  white-space: nowrap;
 }
 
 .shop {
   position: absolute;
   left: 20px;
-  bottom: 25px;
+  bottom: 32px;
+  z-index: 20;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -158,7 +164,7 @@ html, body {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  width: 260px;
+  width: 240px;
   padding: 8px 12px;
   background: #222;
   color: white;
@@ -176,15 +182,15 @@ html, body {
   cursor: not-allowed;
 }
 
-
 .price {
   color: gold;
 }
 
 .hand {
   position: absolute;
-  right: 60px;
+  right: 50px;
   bottom: -45px;
+  z-index: 10;
   width: 180px;
   height: 360px;
   pointer-events: none;
@@ -258,6 +264,7 @@ html, body {
   left: 0;
   width: 100%;
   height: 100%;
+  z-index: 30;
   pointer-events: none;
   opacity: 0;
   background: rgba(255, 0, 0, 0.35);
@@ -266,62 +273,57 @@ html, body {
 .damage-flash.active {
   animation: flash 0.3s;
 }
+
 /* mobs */
 
-.wrapper1 {
-  display: inline-block;
-  position: relative;
-  left: 10vw;
-  top: 40vh;
-  
-}
-.wrapper2 {
-  display: inline-block;
-  position: relative;
-  left: 40vw;
-  top: 40vh;
+.wrapper1,
+.wrapper2,
+.wrapper3 {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  z-index: 1;
 }
 
-.wrapper2>.hp-mob {
-  transform: translate(-50px, -80px);
-  width: 500px;
+.wrapper1 {
+  left: 20%;
+  top: 56%;
+  width: 340px;
+}
+
+.wrapper2 {
+  left: 50%;
+  top: 53%;
+  width: 520px;
+  z-index: 2;
 }
 
 .wrapper3 {
-  display: inline-block;
-  position: relative;
-  left: 70vw;
-  top: 45vh;
-  
+  left: 80%;
+  top: 58%;
+  width: 280px;
 }
 
-.wrapper3>.hp-mob {
-  transform: translate(75px, 40px);
-  width: 250px;
-}
-
-#slime1 {
-  display: block;
-  position: absolute;
-}
-#slime2 {
-  position: absolute;
-  scale: 1.7;
-}
+#slime1,
+#slime2,
 #slime3 {
-  position: absolute;
-  scale: 0.8;
+  display: block;
+  width: 100%;
+  height: auto;
 }
-
 
 .hint {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 8px;
+  z-index: 20;
   text-align: center;
   font-size: 13px;
   opacity: 0.7;
+  pointer-events: none;
 }
 
 .modal {
@@ -330,6 +332,7 @@ html, body {
   left: 0;
   width: 100%;
   height: 100%;
+  z-index: 50;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -371,5 +374,157 @@ html, body {
   }
   to {
     opacity: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .location {
+    font-size: 26px;
+  }
+
+  .bonus {
+    top: 68px;
+  }
+
+  .shop-item {
+    width: 210px;
+    font-size: 15px;
+  }
+
+  .wrapper1 {
+    width: 240px;
+  }
+
+  .wrapper2 {
+    width: 360px;
+  }
+
+  .wrapper3 {
+    width: 200px;
+  }
+
+  .hand {
+    right: 30px;
+    scale: 0.8;
+  }
+
+  .modal h2 {
+    font-size: 46px;
+  }
+
+  .modal p,
+  .restart-btn {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 750px) {
+  .top-bar {
+    padding: 10px 20px;
+  }
+
+  .location {
+    font-size: 24px;
+  }
+
+  .bonus {
+    top: 58px;
+  }
+
+  .shop {
+    bottom: 26px;
+    gap: 6px;
+  }
+
+  .shop-item {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .wrapper1 {
+    top: 53%;
+    width: 210px;
+  }
+
+  .wrapper2 {
+    top: 50%;
+    width: 310px;
+  }
+
+  .wrapper3 {
+    top: 55%;
+    width: 175px;
+  }
+
+  .hand {
+    scale: 0.68;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .top-bar {
+    padding: 12px 16px;
+  }
+
+  .hp-box {
+    width: 40%;
+    min-width: 180px;
+    font-size: 14px;
+  }
+
+  .location {
+    font-size: 22px;
+  }
+
+  .coins-box {
+    font-size: 14px;
+  }
+
+  .bonus {
+    top: 60px;
+    font-size: 14px;
+  }
+
+  .shop {
+    left: 14px;
+    bottom: 32px;
+  }
+
+  .shop-item {
+    width: 190px;
+    padding: 7px 10px;
+    font-size: 14px;
+  }
+
+  .wrapper1 {
+    left: 19%;
+    width: 175px;
+  }
+
+  .wrapper2 {
+    width: 250px;
+  }
+
+  .wrapper3 {
+    left: 81%;
+    width: 150px;
+  }
+
+  .hp-mob {
+    height: 11px;
+  }
+
+  .hand {
+    right: 20px;
+    scale: 0.65;
+  }
+
+  .modal h2 {
+    font-size: 38px;
+  }
+
+  .modal p,
+  .restart-btn {
+    font-size: 18px;
   }
 }
