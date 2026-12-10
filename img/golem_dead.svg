@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="deadRockMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78716c"/>
+      <stop offset="55%" stop-color="#4e4844"/>
+      <stop offset="100%" stop-color="#2b2725"/>
+    </linearGradient>
+    <linearGradient id="deadRockDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#45403d"/>
+      <stop offset="100%" stop-color="#211e1c"/>
+    </linearGradient>
+    <radialGradient id="cooledCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a83c14"/>
+      <stop offset="55%" stop-color="#571b09"/>
+      <stop offset="100%" stop-color="#240b05"/>
+    </radialGradient>
+    <linearGradient id="smokeGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#9e9893" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#d6d2ce" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="368" rx="162" ry="22" fill="#000000" opacity="0.42"/>
+
+  <g stroke="#1c1917" stroke-width="4.5" stroke-linejoin="round">
+    <polygon points="44,344 74,322 108,334 98,364 48,362" fill="url(#deadRockDark)"/>
+    <polygon points="306,332 346,320 366,348 342,366 298,358" fill="url(#deadRockDark)"/>
+
+    <polygon points="104,284 186,258 264,274 294,352 108,356" fill="url(#deadRockDark)"/>
+    <polygon points="154,244 248,252 276,332 138,336" fill="url(#deadRockMain)"/>
+
+    <polygon points="244,286 318,292 332,354 256,360 236,326" fill="url(#deadRockMain)"/>
+    <polygon points="262,288 318,292 296,316 254,312" fill="#6e6762"/>
+
+    <polygon points="56,306 118,296 128,358 68,364 48,336" fill="url(#deadRockMain)"/>
+    <line x1="68" y1="344" x2="84" y2="360" stroke="#1c1917" stroke-width="4"/>
+    <line x1="90" y1="344" x2="102" y2="358" stroke="#1c1917" stroke-width="4"/>
+
+    <polygon points="158,324 246,318 258,364 148,364" fill="url(#deadRockMain)"/>
+    <polygon points="204,276 232,298 220,334 188,334 178,298" fill="url(#cooledCore)" stroke="#26120b" stroke-width="3.5"/>
+    <path d="M 192 284 L 208 308 L 198 332" fill="none" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>
+
+    <path d="M 180 302 L 154 292 L 142 304" fill="none" stroke="#6b250e" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 228 302 L 256 294 L 268 308" fill="none" stroke="#6b250e" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 204 334 L 200 352" fill="none" stroke="#6b250e" stroke-width="3.5" stroke-linecap="round"/>
+
+    <g transform="translate(128, 286) rotate(-32)">
+      <polygon points="-38,-30 34,-30 42,28 -44,28" fill="url(#deadRockMain)"/>
+      <polygon points="-38,-30 0,-40 34,-30 18,-12 -22,-12" fill="#827b76"/>
+      <path d="M 8 -36 L -2 -12 L 10 4 L 2 24" fill="none" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="-28,-2 -8,2 -12,10 -30,8" fill="#2b2522" stroke="#1c1917" stroke-width="2.5"/>
+      <polygon points="28,-2 8,2 12,10 30,8" fill="#2b2522" stroke="#1c1917" stroke-width="2.5"/>
+      <path d="M -24 18 L 22 18" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <polygon points="26,356 44,348 50,364 30,368" fill="url(#deadRockMain)" stroke-width="3"/>
+    <polygon points="354,358 372,350 378,364 358,368" fill="url(#deadRockMain)" stroke-width="3"/>
+    <polygon points="122,362 142,354 148,368 126,370" fill="url(#deadRockDark)" stroke-width="3"/>
+    <polygon points="274,360 292,354 298,368 278,370" fill="url(#deadRockDark)" stroke-width="3"/>
+  </g>
+
+  <path d="M 164 234 C 150 208, 178 190, 166 162" fill="none" stroke="url(#smokeGrad)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 208 240 C 226 212, 198 188, 214 152" fill="none" stroke="url(#smokeGrad)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 252 256 C 266 234, 246 214, 258 190" fill="none" stroke="url(#smokeGrad)" stroke-width="7" stroke-linecap="round"/>
+</svg>
