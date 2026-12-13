@@ -17,12 +17,12 @@ function Mob(name, damage, hp, drop) {
     }
 }
 
-export function createMobs(type, damage, hp, quantity) {
+export function createMobs(type, damage, hp, quantity, drop) {
     let mobs = {};
 
     for(let i = 1; i < quantity + 1; i += 1) {
         let name = type + i;
-        mobs[name] = new Mob(name, damage, hp);
+        mobs[name] = new Mob(name, damage, hp, drop);
     }
     return mobs;
 }
