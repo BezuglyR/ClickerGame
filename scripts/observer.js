@@ -20,3 +20,5 @@ class Observer {
     this.listeners[event].forEach(fn => fn(data));
   }
 }
+
+export const observer = new Observer();
