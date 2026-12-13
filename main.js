@@ -2,10 +2,10 @@ import { createMobs } from "./scripts/mob.js";
 import { observer } from "./scripts/observer.js";
 
 const levels = [
-    { name: "slime", damage: 5, hp: 15, quantity: 3, location: "Болото"},
-    { name: "skeleton", damage: 8, hp: 30, quantity: 3, location: "Печера"},
-    { name: "golem", damage: 12, hp: 50, quantity: 3, location: "Пекло"},
-    { name: "fireDrogan", damage: 20, hp: 80, quantity: 3, location: "Пекло"},
+    { name: "slime", damage: 5, hp: 15, quantity: 3, drop: 5, location: "Болото"},
+    { name: "skeleton", damage: 8, hp: 30, quantity: 3, drop: 10, location: "Печера"},
+    { name: "golem", damage: 12, hp: 50, quantity: 3, drop: 15, location: "Пекло"},
+    { name: "fireDrogan", damage: 20, hp: 80, quantity: 1, drop: 50, location: "Пекло"},
 ]
 
 document.addEventListener("dragstart", function (event) {
@@ -18,7 +18,7 @@ let mobs = {};
 
 function startLevel(index) {
     let level = levels[index];
-    mobs = createMobs(level.name, level.damage, level.hp, level.quantity);
+    mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
 }
 
 startLevel(levelIndex);
