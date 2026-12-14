@@ -1,5 +1,6 @@
-import { createMobs, mobHit } from "./scripts/mob.js";
+import { createMobs, startMobAttacks, checkAllMobsIsAlife } from "./scripts/mob.js";
 import { observer } from "./scripts/observer.js";
+import { player } from "./scripts/player.js";
 
 const levels = [
     { name: "slime", damage: 5, hp: 15, quantity: 3, drop: 5, location: "Болото" },
@@ -12,6 +13,11 @@ document.addEventListener("dragstart", function (event) {
     event.preventDefault();
 });
 
+observer.subscribe("levelPass", function() {
+    let levelModal = document.getElementById("level-modal");
+    levelModal.classList.remove("hidden");
+})
+
 
 let levelIndex = 0;
 let mobs = {};
@@ -19,7 +25,7 @@ let mobs = {};
 function startLevel(index) {
     let level = levels[index];
     mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
-    console.log(mobs)
+
     let tags = document.getElementsByClassName("mob");
     for (let i = 0; i < tags.length; i += 1) {
         if (tags[i].getAttribute("id").includes(level.name)) {
@@ -28,8 +34,10 @@ function startLevel(index) {
             tags[i].classList.add("hidden");
         }
     }
+
     let location = document.getElementById("location");
     location.textContent = level.location;
+
     let game = document.getElementById("game");
     if (index === 3) {
         game.setAttribute("class", `level${index}`);
@@ -40,14 +48,10 @@ function startLevel(index) {
         game.setAttribute("class", `level${index + 1}`);
     }
 
+    startMobAttacks(mobs);
 }
 
 startLevel(levelIndex);
-
-
-Object.keys(mobs).forEach(function (key) {
-    setInterval(mobHit, 1000, mobs[key]);
-})
 
 
 document.addEventListener("click", function (event) {
@@ -57,11 +61,13 @@ document.addEventListener("click", function (event) {
 
     if (targetClass === "pause-btn") {
         btn1.classList.remove("hidden");
+        player.state.pause = true;
     } else {
         btn1.classList.add("hidden");
+        player.state.pause = false;
     }
 
-    if (targetClass !== "shop-item" && targetClass !== "pause-btn") {
+    if (targetClass !== "shop-item" && targetClass !== "pause-btn" && !event.target.closest("button")) {
         observer.notify("swing");
     }
 
@@ -69,6 +75,6 @@ document.addEventListener("click", function (event) {
 
     if (mob) {
         observer.notify("hit", { mob: mob, element: event.target });
+        checkAllMobsIsAlife(mobs);
     }
 })
-

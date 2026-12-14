@@ -28,23 +28,51 @@ export function createMobs(type, damage, hp, quantity, drop) {
     return mobs;
 }
 
+export const startMobAttacks = (function () {
+    let mobIntervals = [];
+
+    return function (mobs) {
+        mobIntervals.forEach(function (id) {
+            clearInterval(id);
+        });
+        mobIntervals = [];
+
+        Object.keys(mobs).forEach(function (key) {
+            let id = setInterval(mobHit, 1000, mobs[key]);
+            mobIntervals.push(id);
+        });
+    };
+})();
+
 export function mobHit(mob) {
-    if (mob.isAlive) {
-        player.hp -= mob.damage;
-        const hpFill = document.getElementById("hp-fill");
-        const hpText = document.getElementById("hp-text");
-        const hpPercent = Math.floor(Math.max(0, (player.hp / player.maxHp) * 100));
-
-        hpFill.style.width = hpPercent + "%";
-        hpText.textContent = hpPercent + " / 100";
-
-        if (player.hp <= 0) {
-            let playerDead = document.getElementById("gameover-modal");
-            playerDead.classList.remove("hidden");
-        }
+    if (player.state.pause || !mob.isAlive) {
+        return;
     }
 
+    player.hp -= mob.damage;
+    const hpFill = document.getElementById("hp-fill");
+    const hpText = document.getElementById("hp-text");
+    const hpPercent = Math.floor(Math.max(0, (player.hp / player.maxHp) * 100));
 
+    hpFill.style.width = hpPercent + "%";
+    hpText.textContent = hpPercent + " / 100";
+
+    if (player.hp <= 0) {
+        let playerDead = document.getElementById("gameover-modal");
+        playerDead.classList.remove("hidden");
+    }
+}
+
+export function checkAllMobsIsAlife(mobs) {
+    let deadMobs = 0
+    Object.keys(mobs).forEach(function (key) {
+        if(!mobs[key].isAlive) {
+            deadMobs += 1;
+        }
+    })
+    if(deadMobs === Object.keys(mobs).length) {
+        observer.notify("levelPass");
+    }
 }
 
 observer.subscribe("hit", function (data) {
