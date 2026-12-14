@@ -24,6 +24,11 @@ export function createMobs(type, damage, hp, quantity, drop) {
     for (let i = 1; i < quantity + 1; i += 1) {
         let name = type + i;
         mobs[name] = new Mob(name, damage, hp, drop);
+
+        let mob = document.getElementById(name);
+        let hpFill = mob.parentElement.querySelector(".hp-fill-mob");
+        hpFill.style.width = "100%";
+        mob.src = mob.src.replace("_dead.svg", ".svg");
     }
     return mobs;
 }
@@ -66,11 +71,11 @@ export function mobHit(mob) {
 export function checkAllMobsIsAlife(mobs) {
     let deadMobs = 0
     Object.keys(mobs).forEach(function (key) {
-        if(!mobs[key].isAlive) {
+        if (!mobs[key].isAlive) {
             deadMobs += 1;
         }
     })
-    if(deadMobs === Object.keys(mobs).length) {
+    if (deadMobs === Object.keys(mobs).length) {
         observer.notify("levelPass");
     }
 }

@@ -1,21 +1,24 @@
 import { observer } from "./observer.js";
 
-export let player = {
-    maxHp: 100,
-    hp: 100,
-    gold: 0,
-    damage: 1,
-    
-    upgrades: {
-        damage: 0,
-        hp: 0,
-    },
-    state: {
-        pause: false,
-        gameOver: false,
-        bonusActive: false,
-    },
+function createPlayer() {
+    return {
+        maxHp: 100,
+        hp: 100,
+        gold: 0,
+        damage: 1,
+        upgrades: {
+            damage: 0,
+            hp: 0,
+        },
+        state: {
+            pause: false,
+            gameOver: false,
+            bonusActive: false,
+        },
+    };
 }
+
+export let player = createPlayer();
 
 function handSwing(hand) {
     hand.classList.add("swing");
@@ -25,6 +28,14 @@ function playSwing(hand) {
     setTimeout(handSwing, 3, hand);
     hand.classList.remove("swing");
 };
+
+observer.subscribe("playerReset", function() {
+    player = createPlayer();
+    //Object.assign(player, createPlayer());
+    document.getElementById("coins").textContent = player.gold;
+    document.getElementById("hp-fill").style.width = "100%";
+    document.getElementById("hp-text").textContent = player.hp + " / " + player.maxHp;
+}) 
 
 observer.subscribe("killMob", function(data) {
     player.gold += data.gold;

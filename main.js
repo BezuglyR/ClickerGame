@@ -9,22 +9,27 @@ const levels = [
     { name: "dragon", damage: 20, hp: 80, quantity: 1, drop: 50, location: "Пекло" },
 ]
 
+let levelIndex = 0;
+let mobs = {};
+let levelModal = document.getElementById("level-modal");
+
 document.addEventListener("dragstart", function (event) {
     event.preventDefault();
 });
 
 observer.subscribe("levelPass", function() {
-    let levelModal = document.getElementById("level-modal");
     levelModal.classList.remove("hidden");
 })
 
 
-let levelIndex = 0;
-let mobs = {};
-
 function startLevel(index) {
     let level = levels[index];
     mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
+
+    levelModal.classList.add("hidden");
+
+    let levelName = document.getElementById("next-level-name");
+    levelName.textContent = level.location;
 
     let tags = document.getElementsByClassName("mob");
     for (let i = 0; i < tags.length; i += 1) {
@@ -58,6 +63,19 @@ document.addEventListener("click", function (event) {
     let target = event.target.getAttribute("id");
     let targetClass = event.target.getAttribute("class");
     let btn1 = document.getElementById("pause-modal");
+
+    if (target === "next-lvl-btn") {
+        levelIndex += 1;
+        startLevel(levelIndex);
+    }
+
+    if (target === "restart-btn") {
+        levelIndex = 0;
+        startLevel(levelIndex);
+        let playerDead = document.getElementById("gameover-modal");
+        playerDead.classList.add("hidden");
+        observer.notify("playerReset");
+    }
 
     if (targetClass === "pause-btn") {
         btn1.classList.remove("hidden");
