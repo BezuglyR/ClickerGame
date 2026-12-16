@@ -31,7 +31,6 @@ function playSwing(hand) {
 
 observer.subscribe("playerReset", function() {
     player = createPlayer();
-    //Object.assign(player, createPlayer());
     document.getElementById("coins").textContent = player.gold;
     document.getElementById("hp-fill").style.width = "100%";
     document.getElementById("hp-text").textContent = player.hp + " / " + player.maxHp;
@@ -46,4 +45,14 @@ observer.subscribe("killMob", function(data) {
 observer.subscribe("swing", function() {
     let hand = document.getElementsByClassName("hand")[0];
     playSwing(hand);
+})
+
+observer.subscribe("shopDamage", function() {
+    player.damage += 1;
+})
+
+observer.subscribe("shopMaxHp", function() {
+    player.hp = 100;
+    document.getElementById("hp-fill").style.width = "100%";
+    document.getElementById("hp-text").textContent = player.hp + " / " + player.maxHp;
 })
