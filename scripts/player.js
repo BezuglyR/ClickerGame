@@ -6,14 +6,10 @@ function createPlayer() {
         hp: 100,
         gold: 0,
         damage: 1,
-        upgrades: {
-            damage: 0,
-            hp: 0,
-        },
+        
         state: {
             pause: false,
             gameOver: false,
-            bonusActive: false,
         },
     };
 }
@@ -29,30 +25,43 @@ function playSwing(hand) {
     hand.classList.remove("swing");
 };
 
-observer.subscribe("playerReset", function() {
+observer.subscribe("playerReset", function () {
     player = createPlayer();
     document.getElementById("coins").textContent = player.gold;
     document.getElementById("hp-fill").style.width = "100%";
     document.getElementById("hp-text").textContent = player.hp + " / " + player.maxHp;
-}) 
+})
 
-observer.subscribe("killMob", function(data) {
+observer.subscribe("killMob", function (data) {
     player.gold += data.gold;
     let coins = document.getElementById("coins");
     coins.textContent = player.gold;
 })
 
-observer.subscribe("swing", function() {
+observer.subscribe("swing", function () {
     let hand = document.getElementsByClassName("hand")[0];
     playSwing(hand);
 })
 
-observer.subscribe("shopDamage", function() {
-    player.damage += 1;
+observer.subscribe("shopDamage", function () {
+    if (player.gold >= 10) {
+        player.damage += 1;
+        player.gold -= 10;
+        document.getElementById("coins").textContent = player.gold;
+        document.getElementById("player-damage").textContent = `Сила удару: ${player.damage}`;
+
+    }
+
+
 })
 
-observer.subscribe("shopMaxHp", function() {
-    player.hp = 100;
-    document.getElementById("hp-fill").style.width = "100%";
-    document.getElementById("hp-text").textContent = player.hp + " / " + player.maxHp;
+observer.subscribe("shopMaxHp", function () {
+
+    if (player.gold >= 15) {
+        player.hp = 100;
+        document.getElementById("hp-fill").style.width = "100%";
+        document.getElementById("hp-text").textContent = player.hp + " / " + player.maxHp;
+        player.gold -= 15;
+        document.getElementById("coins").textContent = player.gold;
+    }
 })
