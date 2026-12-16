@@ -12,13 +12,19 @@ const levels = [
 let levelIndex = 0;
 let mobs = {};
 let levelModal = document.getElementById("level-modal");
+let finishModal = document.getElementById("gameover-modal");
+let hp1 = document.getElementsByClassName("hp-mob");
 
 document.addEventListener("dragstart", function (event) {
     event.preventDefault();
 });
 
-observer.subscribe("levelPass", function() {
+observer.subscribe("levelPass", function () {
     levelModal.classList.remove("hidden");
+})
+
+observer.subscribe("gameOver", function () {
+    finishModal.classList.remove("hidden");
 })
 
 
@@ -27,6 +33,10 @@ function startLevel(index) {
     mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
 
     levelModal.classList.add("hidden");
+    finishModal.classList.add("hidden");
+    
+    hp1[0].classList.remove("hidden");
+    hp1[2].classList.remove("hidden");
 
     let levelName = document.getElementById("next-level-name");
     levelName.textContent = level.location;
@@ -46,7 +56,7 @@ function startLevel(index) {
     let game = document.getElementById("game");
     if (index === 3) {
         game.setAttribute("class", `level${index}`);
-        let hp1 = document.getElementsByClassName("hp-mob");
+
         hp1[0].classList.add("hidden");
         hp1[2].classList.add("hidden");
     } else {

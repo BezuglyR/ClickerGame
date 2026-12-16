@@ -30,6 +30,7 @@ observer.subscribe("playerReset", function () {
     document.getElementById("coins").textContent = player.gold;
     document.getElementById("hp-fill").style.width = "100%";
     document.getElementById("hp-text").textContent = player.hp + " / " + player.maxHp;
+    document.getElementById("player-damage").textContent = `Сила удару: ${player.damage}`;
 })
 
 observer.subscribe("killMob", function (data) {

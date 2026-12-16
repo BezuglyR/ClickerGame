@@ -69,14 +69,25 @@ export function mobHit(mob) {
 }
 
 export function checkAllMobsIsAlife(mobs) {
-    let deadMobs = 0
+    let deadMobs = 0;
+    let isDragon = false;
     Object.keys(mobs).forEach(function (key) {
         if (!mobs[key].isAlive) {
             deadMobs += 1;
         }
+        if (mobs[key].name === "dragon1") {
+            isDragon = true;
+        }
     })
+
     if (deadMobs === Object.keys(mobs).length) {
-        observer.notify("levelPass");
+
+
+        if (isDragon) {
+            observer.notify("gameOver");
+        } else {
+            observer.notify("levelPass");
+        }
     }
 }
 
