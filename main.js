@@ -89,6 +89,15 @@ document.addEventListener("click", function (event) {
         observer.notify("swing");
     }
 
+    if (event.target.closest("button") && targetClass === "shop-item") {
+        const priceSpan = event.target.querySelector("span.price");
+        if (priceSpan.id === "price-damage") {
+            observer.notify("shopDamage");
+        } else if (priceSpan.id === "price-hp") {
+            observer.notify("shopMaxHp");
+        }
+    }
+
     let mob = mobs[target];
 
     if (mob) {
