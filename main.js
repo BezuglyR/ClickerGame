@@ -15,6 +15,7 @@ let mobs = {};
 let levelModal = document.getElementById("level-modal");
 let finishModal = document.getElementById("gameover-modal");
 let hp1 = document.getElementsByClassName("hp-mob");
+let btn1 = document.getElementById("pause-modal");
 
 document.addEventListener("dragstart", function (event) {
     event.preventDefault();
@@ -72,11 +73,21 @@ player.state.pause = true;
 
 startLevel(levelIndex);
 
-
+document.addEventListener("keydown", function (event) {
+    if (event.code === "KeyP") {
+        if (player.state.pause) {
+            player.state.pause = false;
+            btn1.classList.add("hidden");
+        } else {
+            player.state.pause = true;
+            btn1.classList.remove("hidden");
+        }
+    }
+})
 document.addEventListener("click", function (event) {
     let target = event.target.getAttribute("id");
     let targetClass = event.target.getAttribute("class");
-    let btn1 = document.getElementById("pause-modal");
+
     if (target === "new-game-btn") {
         startScreen.classList.add("hidden");
         bgMusic.play();
