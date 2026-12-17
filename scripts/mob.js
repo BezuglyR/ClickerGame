@@ -43,17 +43,26 @@ export const startMobAttacks = (function () {
         mobIntervals = [];
 
         Object.keys(mobs).forEach(function (key) {
-            let id = setInterval(mobHit, 1000, mobs[key]);
-            mobIntervals.push(id);
+            setTimeout(function () {
+                let id = setInterval(mobHit, 1000, mobs[key]);
+                mobIntervals.push(id);
+            }, getRandomArbitrary(500, 1500))
         });
     };
 })();
+
+function getRandomArbitrary(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+let flash = document.getElementById("damage-flash");
 
 export function mobHit(mob) {
     if (player.state.pause || !mob.isAlive) {
         return;
     }
-
+    flash.classList.toggle("active");
+    observer.notify("damageReceieve");
     player.hp -= mob.damage;
     const hpFill = document.getElementById("hp-fill");
     const hpText = document.getElementById("hp-text");
@@ -63,6 +72,7 @@ export function mobHit(mob) {
     hpText.textContent = hpPercent + " / 100";
 
     if (player.hp <= 0) {
+        player.state.pause = true;
         let playerDead = document.getElementById("gameover-modal");
         playerDead.classList.remove("hidden");
     }
@@ -93,6 +103,7 @@ export function checkAllMobsIsAlife(mobs) {
 
 observer.subscribe("hit", function (data) {
     data.mob.hit(player.damage);
+    observer.notify("soundHit");
 
     const hpFill = data.element.parentElement.querySelector(".hp-fill-mob");
     const hpPercent = Math.max(0, (data.mob.hp / data.mob.maxHp) * 100);

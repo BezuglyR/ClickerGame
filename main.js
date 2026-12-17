@@ -1,6 +1,7 @@
 import { createMobs, startMobAttacks, checkAllMobsIsAlife } from "./scripts/mob.js";
 import { observer } from "./scripts/observer.js";
 import { player } from "./scripts/player.js";
+import { bgMusic } from "./scripts/sounds.js";
 
 const levels = [
     { name: "slime", damage: 5, hp: 15, quantity: 3, drop: 5, location: "Болото" },
@@ -34,7 +35,7 @@ function startLevel(index) {
 
     levelModal.classList.add("hidden");
     finishModal.classList.add("hidden");
-    
+
     hp1[0].classList.remove("hidden");
     hp1[2].classList.remove("hidden");
 
@@ -65,6 +66,9 @@ function startLevel(index) {
 
     startMobAttacks(mobs);
 }
+let startScreen = document.getElementById("menu-modal");
+startScreen.classList.remove("hidden");
+player.state.pause = true;
 
 startLevel(levelIndex);
 
@@ -73,7 +77,10 @@ document.addEventListener("click", function (event) {
     let target = event.target.getAttribute("id");
     let targetClass = event.target.getAttribute("class");
     let btn1 = document.getElementById("pause-modal");
-
+    if (target === "new-game-btn") {
+        startScreen.classList.add("hidden");
+        bgMusic.play();
+    }
     if (target === "next-lvl-btn") {
         levelIndex += 1;
         startLevel(levelIndex);
