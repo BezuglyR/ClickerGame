@@ -113,6 +113,7 @@ observer.subscribe("hit", function (data) {
     if (data.mob.hp <= 0) {
         data.mob.isAlive = false;
         data.element.src = data.element.src.replace(".svg", "_dead.svg");
+
         observer.notify("killMob", { gold: data.mob.drop });
     }
 });
