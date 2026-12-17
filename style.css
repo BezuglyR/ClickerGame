@@ -131,25 +131,6 @@ html, body {
   height: 40px;
 }
 
-.item-heart {
-  background: crimson;
-}
-
-.item-bonus {
-  background: dodgerblue;
-}
-
-.bonus {
-  position: absolute;
-  top: 80px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  padding: 5px 15px;
-  background: dodgerblue;
-  white-space: nowrap;
-}
-
 .shop {
   position: absolute;
   left: 20px;
@@ -303,13 +284,6 @@ html, body {
   left: 80%;
   top: 58%;
   width: 280px;
-}
-
-.wrapper-boss {
-  left: 50%;
-  top: 52%;
-  width: 560px;
-  z-index: 2;
 }
 
 .wrapper1.skeleton,

@@ -88,6 +88,10 @@ document.addEventListener("click", function (event) {
     let target = event.target.getAttribute("id");
     let targetClass = event.target.getAttribute("class");
 
+      if (player.state.pause && !event.target.closest("button") && btn1.classList.contains("hidden")) {
+        return;
+    }
+
     if (target === "new-game-btn") {
         startScreen.classList.add("hidden");
         bgMusic.play();
