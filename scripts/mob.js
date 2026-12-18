@@ -1,20 +1,39 @@
 import { observer } from "./observer.js";
 import { player } from "./player.js";
 
-function Mob(name, damage, hp, drop) {
-    this.name = name;
-    this.damage = damage;
-    this.hp = hp;
-    this.maxHp = hp;
-    this.drop = drop;
-    this.isAlive = true;
 
-    this.hit = function (hit) {
-        this.hp -= hit;
+class Mob {
+    constructor(name, damage, hp) {
+        this.name = name;
+        this.damage = damage;
+        this.hp = hp;
+        this.maxHp = hp;
+        this.isAlive = true;
+
+        this.mobTag = document.getElementById(name);
+
+        this.changeHp();
+        this.mobDead();
     }
 
-    this.attack = function () {
+    hit(hit) {
+        this.hp -= hit;
+    }
+    attack() {
         return this.damage;
+    }
+    changeHp() {
+        let hpFill = this.mobTag.parentElement.querySelector(".hp-fill-mob");
+        let hpPercent = Math.max(0, (this.hp / this.maxHp) * 100);
+
+        hpFill.style.width = hpPercent + "%";
+    }
+    mobDead() {
+        if(this.isAlive) {
+            this.mobTag.src = this.mobTag.src.replace("_dead.svg", ".svg");
+        } else {
+            this.mobTag.src = this.mobTag.src.replace(".svg", "_dead.svg");
+        }
     }
 }
 
@@ -24,11 +43,6 @@ export function createMobs(type, damage, hp, quantity, drop) {
     for (let i = 1; i < quantity + 1; i += 1) {
         let name = type + i;
         mobs[name] = new Mob(name, damage, hp, drop);
-
-        let mob = document.getElementById(name);
-        let hpFill = mob.parentElement.querySelector(".hp-fill-mob");
-        hpFill.style.width = "100%";
-        mob.src = mob.src.replace("_dead.svg", ".svg");
     }
     return mobs;
 }
@@ -105,15 +119,19 @@ observer.subscribe("hit", function (data) {
     data.mob.hit(player.damage);
     observer.notify("soundHit");
 
-    const hpFill = data.element.parentElement.querySelector(".hp-fill-mob");
-    const hpPercent = Math.max(0, (data.mob.hp / data.mob.maxHp) * 100);
-
-    hpFill.style.width = hpPercent + "%";
+    data.mob.changeHp();
 
     if (data.mob.hp <= 0) {
         data.mob.isAlive = false;
-        data.element.src = data.element.src.replace(".svg", "_dead.svg");
+        data.mob.mobDead();
 
-        observer.notify("killMob", { gold: data.mob.drop });
+        let x = data.mob.mobTag["x"] + "px";
+        let y = (data.mob.mobTag["y"] * 1.4) + "px";
+
+        let coin = document.createElement("div");
+        coin.className = "item item-coin";
+        coin.style.top = y;
+        coin.style.left = x;
+        document.getElementById("items").appendChild(coin);
     }
 });
