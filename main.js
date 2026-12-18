@@ -4,11 +4,13 @@ import { player } from "./scripts/player.js";
 import { bgMusic } from "./scripts/sounds.js";
 
 const levels = [
-    { name: "slime", damage: 5, hp: 15, quantity: 3, drop: 5, location: "Болото" },
-    { name: "skeleton", damage: 8, hp: 30, quantity: 3, drop: 10, location: "Печера" },
-    { name: "golem", damage: 12, hp: 50, quantity: 3, drop: 15, location: "Пекло" },
-    { name: "dragon", damage: 20, hp: 80, quantity: 1, drop: 50, location: "Пекло" },
+    { name: "slime", damage: 2, hp: 15, quantity: 3, location: "Болото" },
+    { name: "skeleton", damage: 5, hp: 30, quantity: 3, location: "Печера" },
+    { name: "golem", damage: 8, hp: 50, quantity: 3, location: "Пекло" },
+    { name: "dragon", damage: 12, hp: 80, quantity: 1, location: "Пекло" },
 ]
+
+const drop = [5, 10, 15, 50];
 
 let levelIndex = 0;
 let mobs = {};
@@ -16,13 +18,20 @@ let levelModal = document.getElementById("level-modal");
 let finishModal = document.getElementById("gameover-modal");
 let hp1 = document.getElementsByClassName("hp-mob");
 let btn1 = document.getElementById("pause-modal");
+let coins = document.getElementsByClassName("item-coin");
 
 document.addEventListener("dragstart", function (event) {
     event.preventDefault();
 });
 
 observer.subscribe("levelPass", function () {
-    levelModal.classList.remove("hidden");
+    if (coins.length) {
+        setTimeout(function () {
+            levelModal.classList.remove("hidden");
+        }, 5000)
+    } else {
+        levelModal.classList.remove("hidden");
+    }
 })
 
 observer.subscribe("gameOver", function () {
@@ -33,6 +42,10 @@ observer.subscribe("gameOver", function () {
 function startLevel(index) {
     let level = levels[index];
     mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
+
+    while (coins.length > 0) {
+        coins[0].remove();
+    }
 
     levelModal.classList.add("hidden");
     finishModal.classList.add("hidden");
@@ -88,8 +101,13 @@ document.addEventListener("click", function (event) {
     let target = event.target.getAttribute("id");
     let targetClass = event.target.getAttribute("class");
 
-      if (player.state.pause && !event.target.closest("button") && btn1.classList.contains("hidden")) {
+    if (player.state.pause && !event.target.closest("button") && btn1.classList.contains("hidden")) {
         return;
+    }
+
+    if (targetClass === "item item-coin") {
+        event.target.remove();
+        observer.notify("killMob", { gold: drop[levelIndex] });
     }
 
     if (target === "new-game-btn") {
@@ -117,7 +135,12 @@ document.addEventListener("click", function (event) {
         player.state.pause = false;
     }
 
-    if (targetClass !== "shop-item" && targetClass !== "pause-btn" && !event.target.closest("button")) {
+    if (
+        targetClass !== "shop-item"
+        && targetClass !== "pause-btn"
+        && !event.target.closest("button")
+        && targetClass !== "item item-coin"
+    ) {
         observer.notify("swing");
     }
 

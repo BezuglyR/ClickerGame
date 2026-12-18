@@ -129,6 +129,7 @@ html, body {
 .item-coin {
   width: 40px;
   height: 40px;
+  animation: coin 2s forwards;
 }
 
 .shop {
@@ -398,6 +399,40 @@ img[src$="_dead.svg"] {
 @keyframes swing {
   40% {
     transform: rotate(-38deg);
+  }
+}
+
+@keyframes coin {
+  0% {
+    transform: translateY(-300px) rotateY(0deg);
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translateY(0) rotateY(720deg);
+    animation-timing-function: ease-out;
+  }
+  65% {
+    transform: translateY(-90px) rotateY(900deg);
+    animation-timing-function: ease-in;
+  }
+  78% {
+    transform: translateY(0) rotateY(1080deg);
+    animation-timing-function: ease-out;
+  }
+  86% {
+    transform: translateY(-35px) rotateY(1260deg);
+    animation-timing-function: ease-in;
+  }
+  93% {
+    transform: translateY(0) rotateY(1440deg);
+    animation-timing-function: ease-out;
+  }
+  97% {
+    transform: translateY(-10px) rotateY(1450deg);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateY(0) rotateY(1440deg);
   }
 }
 
