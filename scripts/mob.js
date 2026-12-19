@@ -12,8 +12,7 @@ class Mob {
 
         this.mobTag = document.getElementById(name);
 
-        this.changeHp();
-        this.mobDead();
+        this.updateUi();
     }
 
     hit(hit) {
@@ -22,13 +21,11 @@ class Mob {
     attack() {
         return this.damage;
     }
-    changeHp() {
+    updateUi() {
         let hpFill = this.mobTag.parentElement.querySelector(".hp-fill-mob");
         let hpPercent = Math.max(0, (this.hp / this.maxHp) * 100);
-
         hpFill.style.width = hpPercent + "%";
-    }
-    mobDead() {
+
         if(this.isAlive) {
             this.mobTag.src = this.mobTag.src.replace("_dead.svg", ".svg");
         } else {
@@ -75,21 +72,9 @@ export function mobHit(mob) {
     if (player.state.pause || !mob.isAlive) {
         return;
     }
+    observer.notify("playerDamage", mob.damage);
     flash.classList.toggle("active");
-    observer.notify("damageReceieve");
-    player.hp -= mob.damage;
-    const hpFill = document.getElementById("hp-fill");
-    const hpText = document.getElementById("hp-text");
-    const hpPercent = Math.floor(Math.max(0, (player.hp / player.maxHp) * 100));
-
-    hpFill.style.width = hpPercent + "%";
-    hpText.textContent = hpPercent + " / 100";
-
-    if (player.hp <= 0) {
-        player.state.pause = true;
-        let playerDead = document.getElementById("gameover-modal");
-        playerDead.classList.remove("hidden");
-    }
+    observer.notify("soundDamage");
 }
 
 export function checkAllMobsIsAlife(mobs) {
@@ -105,8 +90,6 @@ export function checkAllMobsIsAlife(mobs) {
     })
 
     if (deadMobs === Object.keys(mobs).length) {
-
-
         if (isDragon) {
             observer.notify("gameOver");
         } else {
@@ -119,14 +102,12 @@ observer.subscribe("hit", function (data) {
     data.mob.hit(player.damage);
     observer.notify("soundHit");
 
-    data.mob.changeHp();
-
     if (data.mob.hp <= 0) {
         data.mob.isAlive = false;
-        data.mob.mobDead();
 
-        let x = data.mob.mobTag["x"] + "px";
-        let y = (data.mob.mobTag["y"] * 1.4) + "px";
+        let box = data.mob.mobTag.getBoundingClientRect();
+        let x = box.left + "px";
+        let y = (box.bottom - 40) + "px";
 
         let coin = document.createElement("div");
         coin.className = "item item-coin";
@@ -134,4 +115,6 @@ observer.subscribe("hit", function (data) {
         coin.style.left = x;
         document.getElementById("items").appendChild(coin);
     }
+
+    data.mob.updateUi();
 });

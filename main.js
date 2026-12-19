@@ -7,7 +7,7 @@ const levels = [
     { name: "slime", damage: 2, hp: 15, quantity: 3, location: "Болото" },
     { name: "skeleton", damage: 5, hp: 30, quantity: 3, location: "Печера" },
     { name: "golem", damage: 8, hp: 50, quantity: 3, location: "Пекло" },
-    { name: "dragon", damage: 12, hp: 80, quantity: 1, location: "Пекло" },
+    { name: "dragon", damage: 20, hp: 300, quantity: 1, location: "Пекло" },
 ]
 
 const drop = [5, 10, 15, 50];
@@ -19,10 +19,17 @@ let finishModal = document.getElementById("gameover-modal");
 let hp1 = document.getElementsByClassName("hp-mob");
 let btn1 = document.getElementById("pause-modal");
 let coins = document.getElementsByClassName("item-coin");
+let loadScore = localStorage.getItem("clickerScore") || 0;
 
-document.addEventListener("dragstart", function (event) {
-    event.preventDefault();
-});
+
+let scores = document.getElementsByClassName("best-score");
+for(let i = 0; i < scores.length; i += 1) {
+    scores[i].textContent = `Рекорд: ${loadScore}`;
+}
+
+// document.addEventListener("dragstart", function (event) {
+//     event.preventDefault();
+// });
 
 observer.subscribe("levelPass", function () {
     if (coins.length) {
@@ -39,9 +46,59 @@ observer.subscribe("gameOver", function () {
 })
 
 
+function saveGame() {
+    if (player.hp <= 0) {
+        localStorage.removeItem("clickerSave");
+        return;
+    }
+    let savedMobs = {};
+    Object.keys(mobs).forEach(function (name) {
+        savedMobs[name] = {
+            hp: mobs[name].hp,
+            isAlive: mobs[name].isAlive,
+        };
+    });
+    let save = {
+        player: {
+            maxHp: player.maxHp,
+            hp: player.hp,
+            gold: player.gold,
+            damage: player.damage,
+            score: player.score,
+        },
+        levelIndex: levelIndex,
+        mobs: savedMobs,
+    };
+    localStorage.setItem("clickerSave", JSON.stringify(save));
+}
+
+function loadGame(index) {
+    let load = JSON.parse(localStorage.getItem("clickerSave"));
+    if (load) {
+        observer.notify("loadPlayer", load.player);
+        let level = levels[load.levelIndex];
+        levelIndex = load.levelIndex;
+
+        mobs = createMobs(level.name, level.damage, level.hp, level.quantity);
+        Object.keys(mobs).forEach(function (name) {
+            if (load.mobs && load.mobs[name]) {
+                mobs[name].hp = load.mobs[name].hp;
+                mobs[name].isAlive = load.mobs[name].isAlive;
+                mobs[name].updateUi();
+            }
+        });
+    } else {
+        levelIndex = index;
+        let level = levels[index];
+        mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
+        observer.notify("playerReset");
+    }
+}
+
 function startLevel(index) {
+    loadGame(index);
+    index = levelIndex;
     let level = levels[index];
-    mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
 
     while (coins.length > 0) {
         coins[0].remove();
@@ -84,6 +141,7 @@ let startScreen = document.getElementById("menu-modal");
 startScreen.classList.remove("hidden");
 player.state.pause = true;
 
+setInterval(saveGame, 1000);
 startLevel(levelIndex);
 
 document.addEventListener("keydown", function (event) {
@@ -107,21 +165,34 @@ document.addEventListener("click", function (event) {
 
     if (targetClass === "item item-coin") {
         event.target.remove();
-        observer.notify("killMob", { gold: drop[levelIndex] });
+        observer.notify("takeCoin", drop[levelIndex]);
     }
 
     if (target === "new-game-btn") {
         startScreen.classList.add("hidden");
         bgMusic.play();
-    }
-    if (target === "next-lvl-btn") {
-        levelIndex += 1;
+        localStorage.removeItem("clickerSave");
+        levelIndex = 0;
+        startLevel(levelIndex);
+    } else if (target === "continue-btn") {
+        startScreen.classList.add("hidden");
+        bgMusic.play();
+        loadGame(levelIndex);
         startLevel(levelIndex);
     }
 
+    if (target === "next-lvl-btn") {
+        localStorage.removeItem("clickerSave");
+        levelIndex += 1;
+        startLevel(levelIndex);
+        saveGame();
+    }
+
     if (target === "restart-btn") {
+        localStorage.removeItem("clickerSave");
         levelIndex = 0;
         startLevel(levelIndex);
+
         let playerDead = document.getElementById("gameover-modal");
         playerDead.classList.add("hidden");
         observer.notify("playerReset");
