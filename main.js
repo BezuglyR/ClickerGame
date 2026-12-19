@@ -46,44 +46,61 @@ observer.subscribe("gameOver", function () {
 })
 
 
-function save(player, levelIndex, mobs) {
-    if(player.hp > 0) {
-        let save = {
-            player: player,
-            levelIndex: levelIndex,
-            mobs: mobs,
-        }
-        localStorage.setItem("save", JSON.stringify(save));
+function saveGame() {
+    if (player.hp <= 0) {
+        return;
     }
-    
-    let record = localStorage.getItem("clickerRecord");
-    if (player.record < record) {
-        localStorage.setItem("clickerRecord", record)
+    let savedMobs = {};
+    Object.keys(mobs).forEach(function (name) {
+        savedMobs[name] = {
+            hp: mobs[name].hp,
+            isAlive: mobs[name].isAlive,
+        };
+    });
+    let save = {
+        player: {
+            maxHp: player.maxHp,
+            hp: player.hp,
+            gold: player.gold,
+            damage: player.damage,
+            score: player.score,
+        },
+        levelIndex: levelIndex,
+        mobs: savedMobs,
+    };
+    localStorage.setItem("clickerSave", JSON.stringify(save));
+}
+
+function loadGame(index) {
+    let load = JSON.parse(localStorage.getItem("clickerSave"));
+    if (load) {
+        observer.notify("loadPlayer", load.player);
+        let level = levels[load.levelIndex];
+        levelIndex = load.levelIndex;
+
+        mobs = createMobs(level.name, level.damage, level.hp, level.quantity);
+        Object.keys(mobs).forEach(function (name) {
+            if (load.mobs && load.mobs[name]) {
+                mobs[name].hp = load.mobs[name].hp;
+                mobs[name].isAlive = load.mobs[name].isAlive;
+                mobs[name].updateUi();
+            }
+        });
+    } else {
+        levelIndex = index;
+        let level = levels[index];
+        mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
     }
 }
 
 function startLevel(index) {
-    let load = JSON.parse(localStorage.getItem("clickerSave"));
-    let level = undefined;
-
-    if (load) {
-        let save = JSON.parse(localStorage.getItem("clickerSave"));
-        player = save.player;
-        mobs = save.mobs;
-        level = levels[save.levelIndex];
-        index = save.levelIndex
-        player.state.pause = true;
-        player.updateUi();
-    } else {
-        level = levels[index];
-        mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
-    }
+    loadGame(index);
+    index = levelIndex;
+    let level = levels[index];
 
     while (coins.length > 0) {
         coins[0].remove();
     }
-
-    setInterval(save, 1000, player, index, mobs);
 
     levelModal.classList.add("hidden");
     finishModal.classList.add("hidden");
@@ -122,6 +139,7 @@ let startScreen = document.getElementById("menu-modal");
 startScreen.classList.remove("hidden");
 player.state.pause = true;
 
+setInterval(saveGame, 1000);
 startLevel(levelIndex);
 
 document.addEventListener("keydown", function (event) {
@@ -151,21 +169,28 @@ document.addEventListener("click", function (event) {
     if (target === "new-game-btn") {
         startScreen.classList.add("hidden");
         bgMusic.play();
+        localStorage.removeItem("clickerSave");
         levelIndex = 0;
         startLevel(levelIndex);
     } else if (target === "continue-btn") {
         startScreen.classList.add("hidden");
         bgMusic.play();
+        loadGame(levelIndex);
+        startLevel(levelIndex);
     }
 
     if (target === "next-lvl-btn") {
+        localStorage.removeItem("clickerSave");
         levelIndex += 1;
         startLevel(levelIndex);
+        saveGame();
     }
 
     if (target === "restart-btn") {
+        localStorage.removeItem("clickerSave");
         levelIndex = 0;
         startLevel(levelIndex);
+        
         let playerDead = document.getElementById("gameover-modal");
         playerDead.classList.add("hidden");
         observer.notify("playerReset");

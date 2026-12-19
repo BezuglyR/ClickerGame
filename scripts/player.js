@@ -80,5 +80,16 @@ observer.subscribe("shopDamage", function () {
 observer.subscribe("shopMaxHp", function () {
     player.hp = 100;
     player.updateUi();
-    player.coins(-15)
+    player.coins(-15);
 })
+
+observer.subscribe("loadPlayer", function (loadPlayer) {
+    player = new Player(
+        loadPlayer.maxHp,
+        loadPlayer.hp,
+        loadPlayer.gold,
+        loadPlayer.damage
+    );
+    player.score = loadPlayer.score;
+    player.state.pause = true;
+});
