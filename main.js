@@ -19,6 +19,13 @@ let finishModal = document.getElementById("gameover-modal");
 let hp1 = document.getElementsByClassName("hp-mob");
 let btn1 = document.getElementById("pause-modal");
 let coins = document.getElementsByClassName("item-coin");
+let loadScore = localStorage.getItem("clickerScore") || 0;
+
+
+let scores = document.getElementsByClassName("best-score");
+for(let i = 0; i < scores.length; i += 1) {
+    scores[i].textContent = `Рекорд: ${loadScore}`;
+}
 
 document.addEventListener("dragstart", function (event) {
     event.preventDefault();
@@ -39,13 +46,44 @@ observer.subscribe("gameOver", function () {
 })
 
 
+function save(player, levelIndex, mobs) {
+    if(player.hp > 0) {
+        let save = {
+            player: player,
+            levelIndex: levelIndex,
+            mobs: mobs,
+        }
+        localStorage.setItem("save", JSON.stringify(save));
+    }
+    
+    let record = localStorage.getItem("clickerRecord");
+    if (player.record < record) {
+        localStorage.setItem("clickerRecord", record)
+    }
+}
+
 function startLevel(index) {
-    let level = levels[index];
-    mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
+    let load = JSON.parse(localStorage.getItem("clickerSave"));
+    let level = undefined;
+
+    if (load) {
+        let save = JSON.parse(localStorage.getItem("clickerSave"));
+        player = save.player;
+        mobs = save.mobs;
+        level = levels[save.levelIndex];
+        index = save.levelIndex
+        player.state.pause = true;
+        player.updateUi();
+    } else {
+        level = levels[index];
+        mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
+    }
 
     while (coins.length > 0) {
         coins[0].remove();
     }
+
+    setInterval(save, 1000, player, index, mobs);
 
     levelModal.classList.add("hidden");
     finishModal.classList.add("hidden");
@@ -107,13 +145,19 @@ document.addEventListener("click", function (event) {
 
     if (targetClass === "item item-coin") {
         event.target.remove();
-        observer.notify("killMob", { gold: drop[levelIndex] });
+        observer.notify("takeCoin", drop[levelIndex]);
     }
 
     if (target === "new-game-btn") {
         startScreen.classList.add("hidden");
         bgMusic.play();
+        levelIndex = 0;
+        startLevel(levelIndex);
+    } else if (target === "continue-btn") {
+        startScreen.classList.add("hidden");
+        bgMusic.play();
     }
+
     if (target === "next-lvl-btn") {
         levelIndex += 1;
         startLevel(levelIndex);

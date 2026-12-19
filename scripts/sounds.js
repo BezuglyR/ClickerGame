@@ -7,7 +7,7 @@ observer.subscribe("soundHit", function () {
     hitSound.play();
 });
 
-observer.subscribe("damageReceieve", function () {
+observer.subscribe("soundDamage", function () {
     const dmgSound = new Audio("sounds/damage.mp3");
     dmgSound.volume = 0.1;
     dmgSound.play();
