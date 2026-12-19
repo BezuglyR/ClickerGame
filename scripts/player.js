@@ -13,7 +13,6 @@ class Player {
         this.state = {
             pause: false,
             gameOver: false,
-            recordScore: 0,
         }
         this.updateUi();
     }

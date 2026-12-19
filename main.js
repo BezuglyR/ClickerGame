@@ -7,7 +7,7 @@ const levels = [
     { name: "slime", damage: 2, hp: 15, quantity: 3, location: "Болото" },
     { name: "skeleton", damage: 5, hp: 30, quantity: 3, location: "Печера" },
     { name: "golem", damage: 8, hp: 50, quantity: 3, location: "Пекло" },
-    { name: "dragon", damage: 12, hp: 80, quantity: 1, location: "Пекло" },
+    { name: "dragon", damage: 20, hp: 300, quantity: 1, location: "Пекло" },
 ]
 
 const drop = [5, 10, 15, 50];
@@ -27,9 +27,9 @@ for(let i = 0; i < scores.length; i += 1) {
     scores[i].textContent = `Рекорд: ${loadScore}`;
 }
 
-document.addEventListener("dragstart", function (event) {
-    event.preventDefault();
-});
+// document.addEventListener("dragstart", function (event) {
+//     event.preventDefault();
+// });
 
 observer.subscribe("levelPass", function () {
     if (coins.length) {
@@ -48,6 +48,7 @@ observer.subscribe("gameOver", function () {
 
 function saveGame() {
     if (player.hp <= 0) {
+        localStorage.removeItem("clickerSave");
         return;
     }
     let savedMobs = {};
@@ -90,6 +91,7 @@ function loadGame(index) {
         levelIndex = index;
         let level = levels[index];
         mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
+        observer.notify("playerReset");
     }
 }
 
@@ -190,7 +192,7 @@ document.addEventListener("click", function (event) {
         localStorage.removeItem("clickerSave");
         levelIndex = 0;
         startLevel(levelIndex);
-        
+
         let playerDead = document.getElementById("gameover-modal");
         playerDead.classList.add("hidden");
         observer.notify("playerReset");

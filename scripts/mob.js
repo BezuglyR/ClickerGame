@@ -90,8 +90,6 @@ export function checkAllMobsIsAlife(mobs) {
     })
 
     if (deadMobs === Object.keys(mobs).length) {
-
-
         if (isDragon) {
             observer.notify("gameOver");
         } else {
