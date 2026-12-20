@@ -42,6 +42,7 @@ observer.subscribe("levelPass", function () {
 })
 
 observer.subscribe("gameOver", function () {
+    player.state.pause = true;
     finishModal.classList.remove("hidden");
 })
 
@@ -135,6 +136,10 @@ function startLevel(index) {
     }
 
     startMobAttacks(mobs);
+
+    if (startScreen.classList.contains("hidden")) {
+        checkAllMobsIsAlife(mobs);
+    }
 }
 let startScreen = document.getElementById("menu-modal");
 startScreen.classList.remove("hidden");
@@ -145,6 +150,14 @@ startLevel(levelIndex);
 
 document.addEventListener("keydown", function (event) {
     if (event.code === "KeyP") {
+        if (
+            !startScreen.classList.contains("hidden")
+            || !finishModal.classList.contains("hidden")
+            || !levelModal.classList.contains("hidden")
+        ) {
+            return;
+        }
+
         if (player.state.pause) {
             player.state.pause = false;
             btn1.classList.add("hidden");
@@ -157,6 +170,16 @@ document.addEventListener("keydown", function (event) {
 document.addEventListener("click", function (event) {
     let target = event.target.getAttribute("id");
     let targetClass = event.target.getAttribute("class");
+
+    if (!startScreen.classList.contains("hidden")) {
+        if (target !== "new-game-btn" && target !== "continue-btn") {
+            return;
+        }
+    }
+
+    if (!finishModal.classList.contains("hidden") && target !== "restart-btn") {
+        return;
+    }
 
     if (player.state.pause && !event.target.closest("button") && btn1.classList.contains("hidden")) {
         return;
@@ -179,7 +202,6 @@ document.addEventListener("click", function (event) {
         bgMusic.play();
         loadGame(levelIndex);
         startLevel(levelIndex);
-        checkAllMobsIsAlife(mobs);
     }
 
     if (target === "next-lvl-btn") {
