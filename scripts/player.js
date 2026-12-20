@@ -72,11 +72,19 @@ observer.subscribe("takeCoin", function (gold) {
 })
 
 observer.subscribe("shopDamage", function () {
+    if(player.gold < 10){
+        return;
+    }
+
     player.addDamage(1);
     player.coins(-10);
 })
 
 observer.subscribe("shopMaxHp", function () {
+    if(player.gold < 15) {
+        return;
+    }
+
     player.hp = 100;
     player.updateUi();
     player.coins(-15);
