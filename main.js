@@ -73,8 +73,12 @@ function saveGame() {
     localStorage.setItem("clickerSave", JSON.stringify(save));
 }
 
+function readSave() {
+    return JSON.parse(localStorage.getItem("clickerSave"));
+}
+
 function loadGame(index) {
-    let load = JSON.parse(localStorage.getItem("clickerSave"));
+    let load = readSave();
     if (load) {
         observer.notify("loadPlayer", load.player);
         let level = levels[load.levelIndex];
@@ -145,6 +149,10 @@ let startScreen = document.getElementById("menu-modal");
 startScreen.classList.remove("hidden");
 player.state.pause = true;
 
+if (!readSave()) {
+    document.getElementById("continue-btn").classList.add("hidden");
+}
+
 setInterval(saveGame, 1000);
 startLevel(levelIndex);
 
@@ -198,10 +206,14 @@ document.addEventListener("click", function (event) {
         observer.notify("playerReset");
         startLevel(levelIndex);
     } else if (target === "continue-btn") {
+        if (!readSave()) {
+            return;
+        }
         startScreen.classList.add("hidden");
         bgMusic.play();
         loadGame(levelIndex);
         startLevel(levelIndex);
+        player.state.pause = false;
     }
 
     if (target === "next-lvl-btn") {
@@ -224,9 +236,13 @@ document.addEventListener("click", function (event) {
     if (targetClass === "pause-btn") {
         btn1.classList.remove("hidden");
         player.state.pause = true;
-    } else {
+    } else if (!btn1.classList.contains("hidden") && event.target.closest("#pause-modal")) {
         btn1.classList.add("hidden");
         player.state.pause = false;
+    }
+
+    if (player.state.pause) {
+        return;
     }
 
     if (
