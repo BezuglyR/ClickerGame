@@ -46,18 +46,24 @@ export function createMobs(type, damage, hp, quantity, drop) {
 
 export const startMobAttacks = (function () {
     let mobIntervals = [];
+    let mobTimeouts = [];
 
     return function (mobs) {
+        mobTimeouts.forEach(function (id) {
+            clearTimeout(id);
+        });
         mobIntervals.forEach(function (id) {
             clearInterval(id);
         });
+        mobTimeouts = [];
         mobIntervals = [];
 
         Object.keys(mobs).forEach(function (key) {
-            setTimeout(function () {
+            let timeoutId = setTimeout(function () {
                 let id = setInterval(mobHit, 1000, mobs[key]);
                 mobIntervals.push(id);
-            }, getRandomArbitrary(500, 1500))
+            }, getRandomArbitrary(500, 1500));
+            mobTimeouts.push(timeoutId);
         });
     };
 })();
