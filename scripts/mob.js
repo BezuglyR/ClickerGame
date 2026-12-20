@@ -26,16 +26,20 @@ class Mob {
         let hpPercent = Math.max(0, (this.hp / this.maxHp) * 100);
         hpFill.style.width = hpPercent + "%";
 
-        if(this.isAlive) {
-            this.mobTag.src = this.mobTag.src.replace("_dead.svg", ".svg");
+        let aliveSrc = this.mobTag.src.replace("_dead.svg", ".svg");
+        if (this.isAlive) {
+            this.mobTag.src = aliveSrc;
         } else {
-            this.mobTag.src = this.mobTag.src.replace(".svg", "_dead.svg");
+            this.mobTag.src = aliveSrc.replace(".svg", "_dead.svg");
         }
     }
 }
 
+let levelResolved = false;
+
 export function createMobs(type, damage, hp, quantity, drop) {
     let mobs = {};
+    levelResolved = false;
 
     for (let i = 1; i < quantity + 1; i += 1) {
         let name = type + i;
@@ -95,7 +99,8 @@ export function checkAllMobsIsAlife(mobs) {
         }
     })
 
-    if (deadMobs === Object.keys(mobs).length) {
+    if (deadMobs === Object.keys(mobs).length && !levelResolved) {
+        levelResolved = true;
         if (isDragon) {
             observer.notify("gameOver");
         } else {
@@ -105,6 +110,10 @@ export function checkAllMobsIsAlife(mobs) {
 }
 
 observer.subscribe("hit", function (data) {
+    if (!data.mob.isAlive) {
+        return;
+    }
+
     data.mob.hit(player.damage);
     observer.notify("soundHit");
 
