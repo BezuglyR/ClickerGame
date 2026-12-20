@@ -91,7 +91,6 @@ function loadGame(index) {
         levelIndex = index;
         let level = levels[index];
         mobs = createMobs(level.name, level.damage, level.hp, level.quantity, level.drop);
-        observer.notify("playerReset");
     }
 }
 
@@ -173,12 +172,14 @@ document.addEventListener("click", function (event) {
         bgMusic.play();
         localStorage.removeItem("clickerSave");
         levelIndex = 0;
+        observer.notify("playerReset");
         startLevel(levelIndex);
     } else if (target === "continue-btn") {
         startScreen.classList.add("hidden");
         bgMusic.play();
         loadGame(levelIndex);
         startLevel(levelIndex);
+        checkAllMobsIsAlife(mobs);
     }
 
     if (target === "next-lvl-btn") {
