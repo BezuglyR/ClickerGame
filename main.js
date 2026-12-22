@@ -196,6 +196,15 @@ document.addEventListener("click", function (event) {
     if (targetClass === "item item-coin") {
         event.target.remove();
         observer.notify("takeCoin", drop[levelIndex]);
+        if (player.score > Number(loadScore)) {
+            loadScore = player.score;
+            localStorage.setItem("clickerScore", String(loadScore));
+
+            for (let i = 0; i < scores.length; i += 1) {
+                scores[i].textContent = `Рекорд: ${loadScore}`;
+            }
+        }
+        saveGame();
     }
 
     if (target === "new-game-btn") {

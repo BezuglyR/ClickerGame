@@ -69,6 +69,7 @@ observer.subscribe("playerReset", function () {
 
 observer.subscribe("takeCoin", function (gold) {
     player.coins(gold);
+    player.score += gold;
 })
 
 observer.subscribe("shopDamage", function () {
@@ -97,6 +98,6 @@ observer.subscribe("loadPlayer", function (loadPlayer) {
         loadPlayer.gold,
         loadPlayer.damage
     );
-    player.score = loadPlayer.score;
+    player.score = loadPlayer.score || 0;
     player.state.pause = true;
 });
